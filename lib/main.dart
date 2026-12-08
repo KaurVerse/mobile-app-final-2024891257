@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:recipe_explorer/screens/home_screen.dart';
 
+/// The app's main color. Change ONLY this line to change the whole theme.
+const Color kAppColor = Colors.indigo;
+
 void main() {
   runApp(const RecipeApp());
 }
@@ -13,10 +16,14 @@ class RecipeApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Recipe Explorer',
-      debugShowCheckedModeBanner: false, // hides the red DEBUG banner
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorSchemeSeed: Colors.deepOrange, // your own color
+        colorSchemeSeed: kAppColor, // buttons, icons, highlights
         useMaterial3: true,
+        appBarTheme: const AppBarTheme(
+          backgroundColor: kAppColor, // app bar background
+          foregroundColor: Color(0xFFF5F5F5), // app bar title and icons
+        ),
       ),
       home: const HomeScreen(),
     );
