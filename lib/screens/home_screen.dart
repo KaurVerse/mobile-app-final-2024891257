@@ -115,8 +115,8 @@ class _HomeScreenState extends State<HomeScreen> {
       return ErrorView(message: _errorMessage!, onRetry: _loadCategories);
     }
     return GridView.builder(
-      padding: const EdgeInsets.all(12.0),
-      itemCount: _categories.length,
+      // Extra space at the bottom so the last row is not hidden by the button.
+      padding: const EdgeInsets.fromLTRB(12.0, 12.0, 12.0, 88.0),      itemCount: _categories.length,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2, // 2 columns
         mainAxisSpacing: 12.0,
