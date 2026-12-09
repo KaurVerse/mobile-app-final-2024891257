@@ -3,6 +3,7 @@ import 'package:recipe_explorer/models/category.dart';
 import 'package:recipe_explorer/services/meal_api.dart';
 import 'package:recipe_explorer/widgets/error_view.dart';
 import 'package:recipe_explorer/screens/meal_list_screen.dart';
+import 'package:recipe_explorer/screens/about_screen.dart';
 
 /// Home screen: shows all meal categories in a grid.
 /// StatefulWidget because the data changes (loading -> categories or error).
@@ -57,7 +58,21 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Recipe Explorer')),
+            appBar: AppBar(
+        title: const Text('Recipe Explorer'),
+        actions: [
+          IconButton(
+            tooltip: 'About',
+            icon: const Icon(Icons.info_outline),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const AboutScreen()),
+              );
+            },
+          ),
+        ],
+      ),
       body: _buildBody(),
     );
   }
