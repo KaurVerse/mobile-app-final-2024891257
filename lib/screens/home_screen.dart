@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:recipe_explorer/models/category.dart';
 import 'package:recipe_explorer/services/meal_api.dart';
 import 'package:recipe_explorer/widgets/error_view.dart';
+import 'package:recipe_explorer/screens/meal_list_screen.dart';
 
 /// Home screen: shows all meal categories in a grid.
 /// StatefulWidget because the data changes (loading -> categories or error).
@@ -81,10 +82,19 @@ class _HomeScreenState extends State<HomeScreen> {
         final Category category = _categories[index];
         return _CategoryCard(
           category: category,
-          onTap: () {
-            // Step 5 replaces this with navigation to the meal list.
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('You tapped ${category.name}')),
+          // onTap: () {
+          //   // Step 5 replaces this with navigation to the meal list.
+          //   ScaffoldMessenger.of(context).showSnackBar(
+          //     SnackBar(content: Text('You tapped ${category.name}')),
+          //   );
+          // },
+                    onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) =>
+                    MealListScreen(categoryName: category.name),
+              ),
             );
           },
         );
