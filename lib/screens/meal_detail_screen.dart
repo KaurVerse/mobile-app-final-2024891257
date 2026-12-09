@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:recipe_explorer/models/meal.dart';
 import 'package:recipe_explorer/services/meal_api.dart';
 import 'package:recipe_explorer/widgets/error_view.dart';
+import 'package:recipe_explorer/services/favorites_storage.dart';
 
 /// Shows the full recipe of one meal.
 /// It receives a "small" Meal (id, name, thumbnail) and loads the full
@@ -17,6 +18,8 @@ class MealDetailScreen extends StatefulWidget {
 
 class _MealDetailScreenState extends State<MealDetailScreen> {
   final MealApi _api = MealApi();
+  final FavoritesStorage _storage = FavoritesStorage();
+  bool _isFavorite = false;
 
   Meal? _fullMeal; // null until the full recipe is loaded
   bool _isLoading = true;
@@ -26,6 +29,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
   void initState() {
     super.initState();
     _loadDetail();
+    _loadFavoriteState();
   }
 
   Future<void> _loadDetail() async {
@@ -56,11 +60,48 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
     }
   }
 
+    /// Checks if this meal is saved, to show a full or empty heart.
+  Future<void> _loadFavoriteState() async {
+    final bool saved = await _storage.isFavorite(widget.meal.id);
+    if (!mounted) return;
+    setState(() => _isFavorite = saved);
+  }
+
+  /// Called when the heart is tapped: add or remove the meal.
+  Future<void> _toggleFavorite() async {
+    final bool nowFavorite = await _storage.toggleFavorite(widget.meal);
+    if (!mounted) return;
+    setState(() => _isFavorite = nowFavorite);
+
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(nowFavorite
+              ? 'Added to favorites'
+              : 'Removed from favorites'),
+          duration: const Duration(seconds: 1),
+        ),
+      );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       // We already know the name from the list, so show it right away.
-      appBar: AppBar(title: Text(widget.meal.name)),
+            appBar: AppBar(
+        title: Text(widget.meal.name),
+        actions: [
+          IconButton(
+            tooltip: _isFavorite ? 'Remove from favorites' : 'Add to favorites',
+            icon: Icon(
+              _isFavorite ? Icons.favorite : Icons.favorite_border,
+              color: _isFavorite ? Colors.amberAccent : null,
+            ),
+            onPressed: _toggleFavorite,
+          ),
+        ],
+      ),
       body: _buildBody(),
     );
   }
