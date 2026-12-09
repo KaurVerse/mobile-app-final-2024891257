@@ -24,6 +24,9 @@ class RecipeApp extends StatelessWidget {
           backgroundColor: kAppColor, // app bar background
           foregroundColor: Color(0xFFF5F5F5), // app bar title and icons
         ),
+                navigationBarTheme: NavigationBarThemeData(
+          indicatorColor: Colors.amber.shade200, // highlight behind the selected tab
+        ),
       ),
       home: const MainScreen(),
     );
