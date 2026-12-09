@@ -89,4 +89,14 @@ class MealApi {
     final data = await _get('search.php', {'s': name});
     return _mealsFrom(data);
   }
+   
+    /// Bonus: one random meal (full recipe).   /random.php
+  Future<Meal> fetchRandomMeal() async {
+    final data = await _get('random.php');
+    final List<Meal> meals = _mealsFrom(data);
+    if (meals.isEmpty) {
+      throw const MealApiException('Could not find a random recipe.');
+    }
+    return meals.first;
+  }
 }

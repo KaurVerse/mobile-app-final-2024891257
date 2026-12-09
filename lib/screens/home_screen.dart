@@ -5,6 +5,9 @@ import 'package:recipe_explorer/widgets/error_view.dart';
 import 'package:recipe_explorer/screens/meal_list_screen.dart';
 import 'package:recipe_explorer/screens/about_screen.dart';
 
+import 'package:recipe_explorer/models/meal.dart';
+import 'package:recipe_explorer/screens/meal_detail_screen.dart';
+
 /// Home screen: shows all meal categories in a grid.
 /// StatefulWidget because the data changes (loading -> categories or error).
 class HomeScreen extends StatefulWidget {
@@ -20,6 +23,27 @@ class _HomeScreenState extends State<HomeScreen> {
   List<Category> _categories = [];
   bool _isLoading = true;
   String? _errorMessage; // null = no error
+
+    /// Bonus: load a random meal and open its detail screen.
+  Future<void> _openRandomMeal() async {
+    try {
+      final Meal meal = await _api.fetchRandomMeal();
+      if (!mounted) return;
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => MealDetailScreen(meal: meal)),
+      );
+    } on MealApiException catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Something went wrong. Please try again.')),
+      );
+    }
+  }
 
   @override
   void initState() {
@@ -74,6 +98,11 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
       body: _buildBody(),
+            floatingActionButton: FloatingActionButton.extended(
+        onPressed: _openRandomMeal,
+        icon: const Icon(Icons.shuffle),
+        label: const Text('Random meal'),
+      ),
     );
   }
 
