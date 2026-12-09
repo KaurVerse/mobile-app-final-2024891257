@@ -3,6 +3,7 @@ import 'package:recipe_explorer/models/meal.dart';
 import 'package:recipe_explorer/services/meal_api.dart';
 import 'package:recipe_explorer/widgets/error_view.dart';
 import 'package:recipe_explorer/widgets/meal_card.dart';
+import 'package:recipe_explorer/screens/meal_detail_screen.dart';
 
 /// Shows the meals in one category, e.g. all "Seafood" meals.
 class MealListScreen extends StatefulWidget {
@@ -83,10 +84,12 @@ class _MealListScreenState extends State<MealListScreen> {
         final Meal meal = _meals[index];
         return MealCard(
           meal: meal,
-          onTap: () {
-            // Step 6 replaces this with navigation to the detail screen.
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('You tapped ${meal.name}')),
+                   onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => MealDetailScreen(meal: meal),
+              ),
             );
           },
         );
