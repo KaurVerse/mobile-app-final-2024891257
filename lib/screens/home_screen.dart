@@ -83,7 +83,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
             appBar: AppBar(
-        title: const Text('Recipe Explorer'),
+        title: const Text('Global Tadka'),
         actions: [
           IconButton(
             tooltip: 'About',

@@ -15,7 +15,7 @@ class RecipeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Recipe Explorer',
+      title: 'Global Tadka',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorSchemeSeed: kAppColor, // buttons, icons, highlights

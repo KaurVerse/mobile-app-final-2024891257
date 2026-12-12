@@ -30,7 +30,7 @@ class AboutScreen extends StatelessWidget {
               const SizedBox(height: 24.0),
               const Divider(),
               const SizedBox(height: 16.0),
-              Text('Recipe Explorer', style: text.titleLarge),
+              Text('Global Tadka', style: text.titleLarge),
               const SizedBox(height: 8.0),
               const Text(
                 'Mobile App Design (Flutter), Final Project 2026-2\n'
