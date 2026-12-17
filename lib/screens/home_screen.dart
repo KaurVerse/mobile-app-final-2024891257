@@ -48,7 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    _loadCategories(); // initState cannot be async, so we call an async method
+    _loadCategories(); // initState cannot be async, so we call an async method ....... starts loading as soon as the screen appears.
   }
 
   Future<void> _loadCategories() async {

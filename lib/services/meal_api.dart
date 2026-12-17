@@ -30,7 +30,7 @@ class MealApi {
 
     final http.Response response;
     try {
-      response = await http.get(url).timeout(const Duration(seconds: 10));
+      response = await http.get(url).timeout(const Duration(seconds: 5));
     } on TimeoutException {
       throw const MealApiException('The server is too slow. Please try again.');
     } catch (_) {
