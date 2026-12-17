@@ -28,6 +28,7 @@ class RecipeApp extends StatelessWidget {
           indicatorColor: Colors.amber.shade200, // highlight behind the selected tab
         ),
       ),
+      scrollBehavior: const MaterialScrollBehavior().copyWith(overscroll: false),
       home: const MainScreen(),
     );
   }
